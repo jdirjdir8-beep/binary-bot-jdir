@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Binary Options Predictor</title>
+</head>
+<body>
+    <h1>Binary Options Predictor MVP</h1>
+    <input type="text" id="symbol" placeholder="Enter symbol e.g. EURUSD">
+    <button onclick="predict()">Predict</button>
+    <p id="result"></p>
+
+    <script>
+        async function predict() {
+            const symbol = document.getElementById("symbol").value;
+            const response = await fetch(`https://<your-render-link>/predict?symbol=${symbol}`);
+            const data = await response.json();
+            document.getElementById("result").innerText =
+                `Symbol: ${data.symbol}\nPrediction: ${data.prediction}\nProbability: ${data.probability}%`;
+        }
+    </script>
+</body>
+</html>
